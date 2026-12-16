@@ -68,7 +68,7 @@ const ingredients = [
   { image: 'onion', width: '89%', bottom: '54%', height: '20%', duration: 230, land: '-3px' },
   { image: 'crown', width: '89%', bottom: '61%', height: '39%', duration: 265, land: '-4px' },
 ] as const
-const imagePath = (name: string) => `./food/${name}.webp`
+const imagePath = (name: string) => `${import.meta.env.BASE_URL}food/${name}.webp`
 
 function BurgerStage({ playOnArrival }: { playOnArrival: boolean }) {
   const stageRef = useRef<HTMLDivElement>(null)
