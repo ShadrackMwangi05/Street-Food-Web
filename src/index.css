@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700;800;900&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --color-cream: #fff3df;
+  --color-cocoa: #241510;
+  --color-tomato: #b9232d;
+  --color-mustard: #ffc83d;
+  --color-pickle: #327043;
+  --color-caramel: #80401f;
+  --color-muted: #62463a;
+  --color-crust: #f8e3c8;
+  --color-edge: #e7cfb2;
+  --color-paper: #fff9ef;
+}
+
+@keyframes burger-drop {
+  0% { transform: translate3d(0, -460px, 0); animation-timing-function: cubic-bezier(.42, .12, .78, .72); }
+  73% { transform: translate3d(0, 0, 0); animation-timing-function: ease-out; }
+  85% { transform: translate3d(0, var(--rebound), 0); animation-timing-function: ease-in-out; }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes burger-shadow {
+  0%, 58% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-cocoa);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled) { cursor: pointer; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

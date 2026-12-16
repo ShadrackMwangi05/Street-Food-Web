@@ -1,0 +1,10 @@
+{
+  "description": "Browse M and M’s street-food menu across main meals, desserts, and drinks, filter dishes by category, and find the hotel’s contact details.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
