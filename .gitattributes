@@ -144,3 +144,6 @@
 *.stl                filter=lfs diff=lfs merge=lfs -text
 *.nc                 filter=lfs diff=lfs merge=lfs -text
 *.mat                filter=lfs diff=lfs merge=lfs -text
+
+# These public web assets must be committed as image bytes so static hosting can serve them.
+public/food/*.webp    -filter -diff -merge -text
